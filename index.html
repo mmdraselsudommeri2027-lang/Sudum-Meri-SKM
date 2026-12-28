@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a"><title>AL MAHADI ERP V8 | Admin Unlimited Businesses</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--navy:#10243a;--navy2:#183955;--gold:#d7ad61;--bg:#f2f5f8;--card:#fff;--ink:#172536;--muted:#687789;--line:#e1e7ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--navy2);color:white}.primary{background:var(--gold);color:#1c2733;font-weight:700}.danger{background:#a93232}.ghost{background:#e9eef3;color:var(--ink)}.hidden{display:none!important}
+header{background:var(--navy);color:white;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:19px;letter-spacing:.5px}header small{color:#c8d4df}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 60px)}aside{background:#183149;padding:16px;color:white}aside button{display:block;width:100%;text-align:start;background:transparent;color:#e7edf3;margin:3px 0}aside button.active,aside button:hover{background:#294b68}main{padding:22px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 12px #162c4210}.metric{font-size:25px;font-weight:750;margin-top:8px}.muted{color:var(--muted)}h1{font-size:24px;margin:0 0 16px}h2{font-size:18px;margin:0 0 12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.formrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.formrow input,.formrow select,input,select{padding:10px;border:1px solid var(--line);border-radius:8px;background:white;min-width:0}.formrow input{flex:1;min-width:130px}table{width:100%;border-collapse:collapse;background:white}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start}th{background:#f7f9fb}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}.pill{font-size:12px;background:#e9f2eb;color:#28633b;padding:4px 8px;border-radius:20px}.login{max-width:410px;margin:9vh auto;padding:26px}.login input{display:block;width:100%;margin:10px 0}.notice{background:#fff7e7;border:1px solid #efd49d;padding:12px;border-radius:9px;margin:12px 0;font-size:13px}.actions{display:flex;gap:6px}.actions button{padding:6px 9px}.section{display:none}.section.active{display:block}.small{font-size:12px}@media(max-width:720px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:4px;padding:8px}aside button{white-space:nowrap;width:auto}.layout main{padding:14px}header{padding:12px}}
+</style>
+<style>
+:root{
+ --bg:#08111f;--surface:#101d30;--surface2:#15263d;--ink:#edf4ff;--muted:#9aacc3;
+ --line:#263a55;--accent:#68d8ff;--accent2:#b58cff;--gold:#f2c879;--good:#54d6a0;
+ --shadow:0 18px 48px #0005;
+}
+html[data-theme="light"]{
+ --bg:#edf3fa;--surface:#fff;--surface2:#f5f8fd;--ink:#17283e;--muted:#63748a;
+ --line:#dbe4ef;--accent:#087ea4;--accent2:#7650c9;--gold:#a96e12;--good:#16885c;
+ --shadow:0 14px 38px #233d5b12;
+}
+body{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 38%),var(--bg);color:var(--ink)}
+header{background:linear-gradient(110deg,#08111f,#132944 65%,#1c3150);border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:5}
+header strong{font-size:20px;letter-spacing:1.4px;background:linear-gradient(90deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{letter-spacing:2px;color:#9eb6d0}
+.layout{grid-template-columns:248px 1fr}
+aside{background:linear-gradient(180deg,#0d1b2d,#101f34);border-right:1px solid #ffffff12}
+aside button{border:1px solid transparent;border-radius:11px;padding:12px 13px;color:#c8d7e9;transition:.2s}
+aside button.active,aside button:hover{background:linear-gradient(100deg,#173c57,#24345b);border-color:#5bd4ff55;color:#fff;box-shadow:inset 3px 0 var(--accent)}
+main{padding:26px;max-width:1600px;width:100%;margin:auto}
+.card{background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.metric{font-size:28px;letter-spacing:-.6px;color:var(--ink)}
+h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.5px}
+h2{color:var(--ink)}
+.muted{color:var(--muted)}
+input,select,.formrow input,.formrow select{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:11px}
+input::placeholder{color:var(--muted)}
+button{border-radius:11px;background:#1b4260;transition:filter .2s,transform .2s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.primary{background:linear-gradient(110deg,var(--accent),#8daaff);color:#081525}
+.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.danger{background:#9f3548}
+table{background:var(--surface);color:var(--ink)}
+th{background:var(--surface2);color:var(--muted)}
+td,th{border-color:var(--line)}
+.tablewrap{border-color:var(--line);border-radius:14px}
+.notice{background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--ink);border-radius:13px}
+.pill{background:#164a3d;color:#8ff0c7}
+.login{background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);box-shadow:var(--shadow)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero{padding:22px;background:radial-gradient(circle at 90% 10%,#6bdcff26,transparent 35%),linear-gradient(120deg,#10243a,#172d4b);border:1px solid #66d7ff35;border-radius:20px;color:#fff;margin-bottom:16px;box-shadow:var(--shadow)}
+.hero p{color:#c3d4e8;margin:7px 0 0}
+.hero-kicker{font-size:11px;letter-spacing:2px;color:#7ee4ff;font-weight:800}
+.ai-card{border:1px solid color-mix(in srgb,var(--accent2) 48%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 12%,var(--surface)),var(--surface2))}
+.ai-title{display:flex;align-items:center;gap:10px}
+.ai-orb{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#091323;font-weight:900}
+.ai-output{min-height:44px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid var(--line);color:var(--ink);white-space:pre-wrap}
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small{color:var(--muted)}
+/* AL MAHADI watermark identity and proportional circular reports */
+.hero,.watermarked{position:relative;overflow:hidden;isolation:isolate}
+.hero::after,.watermarked::after{content:"";position:absolute;z-index:-1;right:18px;top:50%;width:190px;height:190px;transform:translateY(-50%);opacity:.10;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 8 184 55 184 145 100 192 16 145 16 55Z' fill='none' stroke='%23a9e8ff' stroke-width='8'/%3E%3Cpath d='M54 139 100 48 146 139M72 105h56' fill='none' stroke='%23a9e8ff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.watermarked::after{opacity:.055;width:150px;height:150px;right:12px}
+.report-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin:14px 0}
+.report-card{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.report-card h3{margin:0 0 4px;font-size:17px}
+.report-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.donut-row{display:flex;align-items:center;gap:18px;margin-top:14px;flex-wrap:wrap}
+.donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--accent) 0 var(--p1),var(--accent2) var(--p1) var(--p2),var(--gold) var(--p2) 100%);box-shadow:0 8px 24px #0002;position:relative}
+.donut::before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--surface)}
+.donut-center{z-index:1;text-align:center;font-weight:800;font-size:13px;max-width:88px;overflow-wrap:anywhere}
+.legend{display:grid;gap:8px;min-width:115px;flex:1}.legend-item{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.legend-label{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.report-note{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #ffffff18}main{padding:14px}.hero{padding:17px}.hero::after{width:125px;height:125px;right:5px}.donut{width:118px;height:118px}}
+@media print{header,aside,.toolbar,button{display:none!important}body{background:#fff!important;color:#111!important}.report-card,.card{break-inside:avoid;box-shadow:none}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #ffffff18}main{padding:14px}.hero{padding:17px}}
+</style>
+</head><body>
+<header><div><strong>AL MAHADI ERP</strong><br><small>SMART BUSINESS OPERATING SYSTEM</small></div><div class="top-actions"><span id="userBadge"></span><button class="ghost" id="themeToggle" type="button">☀ Light</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select><button class="ghost" id="logout">Logout</button></div></header>
+<div id="login" class="card login"><h1>AL MAHADI ERP</h1><p class="muted">Sign in to your business workspace</p><input id="loginUser" placeholder="Email / Admin username" value="admin"><input id="loginPass" type="password" placeholder="Password" value="admin123"><button class="primary" id="loginBtn" style="width:100%">Login</button><div class="notice">Admin first login: admin / admin123. Employee access is enabled only after Admin approval.</div><hr><h2>Employee registration request</h2><input id="regName" placeholder="Full name"><input id="regEmpId" placeholder="Employee ID (e.g. ALM-001)"><input id="regEmail" type="email" placeholder="Employee email"><button class="ghost" id="requestBtn" style="width:100%">Submit request to Admin</button><hr><h2>Set password after approval</h2><input id="setEmail" type="email" placeholder="Approved employee email"><input id="setPass" type="password" placeholder="Create password (minimum 8 characters)"><button class="ghost" id="setPassBtn" style="width:100%">Set my password</button><div class="small muted">Offline mode: requests and approvals are saved only in this browser on this device. No email is sent.</div></div>
+<div id="app" class="layout hidden"><aside id="nav">
+<button data-page="dashboard" class="active">Dashboard</button><button data-page="businesses">Business Portfolio</button><button data-page="products">Inventory</button><button data-page="customers">Customers</button><button data-page="sales">Sales</button><button data-page="purchases">Purchases</button><button data-page="expenses">Expenses</button><button data-page="employees">Employees</button><button data-page="reports">Reports</button><button data-page="approvals">Employee Approvals</button><button data-page="users">User Management</button><button data-page="settings">Settings & Backup</button>
+</aside><main>
+<section id="dashboard" class="section active">
+<div class="hero"><div class="hero-kicker">INTELLIGENCE • CONTROL • GROWTH</div><h1 style="margin:8px 0 0">Your business. One command center.</h1><p>Welcome to AL MAHADI ERP — a smarter workspace for your operations.</p></div>
+<h1 data-i="dashboard">Dashboard</h1><div class="grid" id="metrics"></div><div id="dashboardMix" class="report-layout"></div>
+<div class="grid" style="margin-top:16px">
+<div class="card ai-card" style="grid-column:span 2"><div class="ai-title"><div class="ai-orb">AI</div><div><h2 style="margin:0">MAHADI Intelligence</h2><div class="small">Business assistant workspace</div></div></div><p class="muted">Ask for a business summary or generate a quick insight from the records stored on this device.</p><div class="formrow"><input id="aiQuestion" placeholder="Ask: Give me today's business overview..." style="flex:1"><button class="primary" onclick="askLocalAI()">Analyze</button></div><div id="aiOutput" class="ai-output">Your assistant is ready. Choose Analyze to generate a local business insight.</div><div class="quick-actions"><button class="ghost" onclick="quickAI('summary')">Business summary</button><button class="ghost" onclick="quickAI('stock')">Low stock check</button><button class="ghost" onclick="quickAI('finance')">Finance snapshot</button></div></div>
+<div class="card"><h2>Smart workspace</h2><p class="muted">Quick access to daily operations.</p><div class="quick-actions"><button onclick="openPage('products')">＋ Inventory</button><button onclick="openPage('sales')">＋ New sale</button><button onclick="openPage('expenses')">＋ Expense</button><button onclick="openPage('reports')">View reports</button></div></div>
+</div>
+<div class="notice">Offline-first mode: records remain in this browser on this device. Export backups regularly. Real cloud AI, multi-device sync and secure accounts require a protected server connection.</div></section>
+<section id="businesses" class="section">
+<h1>Business Portfolio</h1>
+<div class="hero"><div class="hero-kicker">ONE PLATFORM • ADMIN-CONTROLLED BUSINESS UNITS</div><h2 style="color:white;margin:8px 0">Manage different businesses from one ERP</h2><p>Admin can add as many business units as the device storage allows, rename them, and manage each unit’s reports.</p></div>
+<div class="card"><h2>Add / Edit Business Unit</h2><div class="small muted" id="businessCount">0 business units</div>
+<div class="formrow"><input id="bizName" placeholder="Business display name" maxlength="60" autocomplete="off" aria-describedby="bizNameError"><select id="bizType"><option>Printing Factory</option><option>Video Editing & Production</option><option>Graphic Design Studio</option><option>Logistics & Delivery</option><option>Retail & E-commerce</option><option>Wholesale & Trading</option><option>Construction & Contracting</option><option>Maintenance & Services</option><option>Restaurant & Catering</option><option>Custom / Other</option></select><input id="bizManager" placeholder="Manager / Contact"><button class="primary" onclick="addBusinessUnit()">Save business</button></div>
+<div id="bizNameError" class="small" role="alert" aria-live="polite" style="color:#ff7b86;min-height:18px"></div>
+<div class="small muted">Name is required, 2–60 characters, and must be unique. Names may use English, Arabic, numbers, spaces and common business punctuation.</div>
+</div>
+<div id="businessCards" class="grid" style="margin-top:14px"></div>
+<div class="notice">Shared company-wide finance, employee and inventory modules are still common in this starter. Separate per-business accounting, production workflows, project costing and permissions are planned for the next development phase.</div>
+</section>
+<section id="products" class="section"><h1>Inventory</h1><div class="card"><h2>Add product</h2><div class="formrow"><input id="pName" placeholder="Product name"><input id="pSku" placeholder="SKU / Barcode"><input id="pQty" type="number" placeholder="Opening stock"><input id="pPrice" type="number" step="0.01" placeholder="Unit price"><button class="primary" onclick="addProduct()">Save</button></div></div><div class="toolbar"><input id="pSearch" placeholder="Search products" oninput="renderProducts()"></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>SKU</th><th>Stock</th><th>Price</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></section>
+<section id="customers" class="section"><h1>Customers</h1><div class="card"><div class="formrow"><input id="cName" placeholder="Customer name"><input id="cPhone" placeholder="Phone"><input id="cEmail" placeholder="Email"><button class="primary" onclick="addCustomer()">Save</button></div></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th></tr></thead><tbody id="customerRows"></tbody></table></div></section>
+<section id="sales" class="section"><h1>Sales</h1><div class="card"><div class="formrow"><select id="saleProduct"></select><select id="saleBusiness" aria-label="Business unit"></select><input id="saleQty" type="number" min="1" value="1" placeholder="Qty"><input id="saleCustomer" placeholder="Customer (optional)"><button class="primary" onclick="addSale()">Record sale</button></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Customer</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
+<section id="purchases" class="section"><h1>Purchases</h1><div class="card"><div class="formrow"><select id="purchaseProduct"></select><select id="purchaseBusiness" aria-label="Business unit"></select><input id="purchaseQty" type="number" min="1" value="1"><input id="purchaseCost" type="number" step=".01" placeholder="Unit cost"><button class="primary" onclick="addPurchase()">Record purchase</button></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total cost</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></section>
+<section id="expenses" class="section"><h1>Expenses</h1><div class="card"><div class="formrow"><input id="eDesc" placeholder="Expense description"><select id="expenseBusiness" aria-label="Business unit"></select><input id="eAmount" type="number" step=".01" placeholder="Amount"><button class="primary" onclick="addExpense()">Save expense</button></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+<section id="employees" class="section"><h1>Employees</h1><div class="card"><div class="formrow"><input id="empName" placeholder="Employee name"><input id="empRole" placeholder="Job title"><input id="empSalary" type="number" placeholder="Monthly salary"><button class="primary" onclick="addEmployee()">Save</button></div></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Role</th><th>Salary</th></tr></thead><tbody id="employeeRows"></tbody></table></div></section>
+<section id="reports" class="section"><div class="report-top"><h1>Reports</h1><button class="ghost" onclick="window.print()">Print reports</button></div><div class="grid" id="reportMetrics"></div><h2 style="margin-top:22px">Business-wise proportional reports</h2><div id="businessReports" class="report-layout"></div><h2 style="margin-top:22px">All-business report summary</h2><div class="tablewrap"><table><thead><tr><th>Business name</th><th>Sales</th><th>Purchases</th><th>Expenses</th><th>Combined total</th></tr></thead><tbody id="businessReportRows"></tbody></table></div><div class="notice">Each business report uses transactions assigned to that business. Older records without a business assignment remain in the shared / unassigned totals and are not falsely attributed. These are operational reports, not audited financial statements.</div></section>
+<section id="approvals" class="section"><h1>Employee Approval Requests</h1><div class="notice">Only Admin can approve or reject. Approved employees can set their own password on the login screen.</div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Employee ID</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody id="approvalRows"></tbody></table></div></section>
+<section id="users" class="section"><h1>User Management</h1><div class="card"><div class="formrow"><input id="newUsername" placeholder="Username"><input id="newPassword" placeholder="Temporary password"><select id="newRole"><option value="staff">Staff</option><option value="manager">Manager</option><option value="admin">Admin</option></select><button class="primary" onclick="addUser()">Create user</button></div></div><div class="tablewrap"><table><thead><tr><th>Username / Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">Local accounts are for this device/browser only; they are not secure multi-device accounts.</div></section>
+<section id="settings" class="section"><h1>Settings & Backup</h1><div class="card"><h2>Business settings</h2><div class="formrow"><input id="companyName" placeholder="Business name" value="AL MAHADI"><select id="currency"><option>SAR</option><option>BDT</option><option>USD</option><option>EUR</option><option>AED</option></select><button class="primary" onclick="saveSettings()">Save settings</button></div><div class="toolbar"><button onclick="exportBackup()">Export backup (JSON)</button><label class="ghost" style="padding:10px;border-radius:8px">Import backup <input id="importFile" type="file" accept="application/json" onchange="importBackup(event)" style="max-width:190px"></label><button class="danger" onclick="clearData()">Clear all local data</button></div></div><div class="notice">For real multi-user access across devices, secure server authentication and cloud sync must be connected before production use.</div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);const KEY='abuMahadiERP_v1'; // Preserve existing local ERP data
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{users:[{username:'admin',password:'admin123',role:'admin',name:'Super Admin'}],employeeRequests:[],products:[],customers:[],sales:[],purchases:[],expenses:[],employees:[],settings:{company:'AL MAHADI',currency:'SAR'}},current=null;
+if(!Array.isArray(db.employeeRequests))db.employeeRequests=[];
+const DEFAULT_BUSINESSES_V8=[
+ {name:'AL MAHADI Printing Factory',type:'Printing Factory'},
+ {name:'AL MAHADI Video Studio',type:'Video Editing & Production'},
+ {name:'AL MAHADI Graphic Design Studio',type:'Graphic Design Studio'},
+ {name:'AL MAHADI Logistics & Delivery',type:'Logistics & Delivery'},
+ {name:'AL MAHADI Retail & E-commerce',type:'Retail & E-commerce'},
+ {name:'AL MAHADI Wholesale & Trading',type:'Wholesale & Trading'},
+ {name:'AL MAHADI Construction',type:'Construction & Contracting'},
+ {name:'AL MAHADI Maintenance Services',type:'Maintenance & Services'},
+ {name:'AL MAHADI Restaurant & Catering',type:'Restaurant & Catering'},
+ {name:'AL MAHADI Custom Business',type:'Custom / Other'}
+];
+if(!Array.isArray(db.businessUnits))db.businessUnits=[];
+// V8: no fixed business count and no automatic ten-business template seeding. Existing units are preserved.
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function money(n){return new Intl.NumberFormat(undefined,{style:'currency',currency:db.settings.currency||'SAR',maximumFractionDigits:2}).format(Number(n)||0)}
+function date(){return new Date().toLocaleDateString()}
+function login(){let u=$('loginUser').value.trim().toLowerCase(),p=$('loginPass').value;let found=db.users.find(x=>(String(x.email||x.username).toLowerCase()===u)&&x.password===p);if(!found){alert('Invalid email/username or password. Employee account must be approved first.');return}if(found.status==='suspended'){alert('This account is suspended. Contact Admin.');return}current=found;$('login').classList.add('hidden');$('app').classList.remove('hidden');$('userBadge').textContent=found.username+' · '+found.role;document.querySelectorAll('[data-page=approvals],[data-page=users],[data-page=settings]').forEach(b=>b.classList.toggle('hidden',found.role!=='admin'));renderAll()}
+$('loginBtn').onclick=login;
+$('requestBtn').onclick=()=>{const name=$('regName').value.trim(),empId=$('regEmpId').value.trim(),email=$('regEmail').value.trim().toLowerCase();if(!name||!empId||!email||!/^\S+@\S+\.\S+$/.test(email))return alert('Enter valid name, Employee ID and email.');if(db.employeeRequests.some(x=>x.email===email)||db.users.some(x=>String(x.email||x.username).toLowerCase()===email))return alert('This email already has an account or request.');if(db.employeeRequests.some(x=>x.employeeId.toLowerCase()===empId.toLowerCase()))return alert('Employee ID already exists.');db.employeeRequests.push({id:Date.now(),name,employeeId:empId,email,status:'pending',createdAt:new Date().toISOString()});save();['regName','regEmpId','regEmail'].forEach(id=>$(id).value='');alert('Request saved as Pending. Please ask Admin to review it on this device.');};
+$('setPassBtn').onclick=()=>{const email=$('setEmail').value.trim().toLowerCase(),pass=$('setPass').value;const req=db.employeeRequests.find(x=>x.email===email&&x.status==='approved');if(!req)return alert('No approved request found for this email.');if(pass.length<8)return alert('Password must be at least 8 characters.');if(db.users.some(x=>String(x.email||x.username).toLowerCase()===email))return alert('Account already exists.');db.users.push({username:email,email,name:req.name,employeeId:req.employeeId,password:pass,role:'staff',status:'active'});req.status='account_created';save();$('setPass').value='';alert('Password saved. You can now log in using your email and password.');};$('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('logout').onclick=()=>{current=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
+const UI_TEXT_AR={
+'SMART BUSINESS OPERATING SYSTEM':'نظام ذكي لإدارة الأعمال','☀ Light':'☀ الوضع الفاتح','☾ Dark':'☾ الوضع الداكن','Logout':'تسجيل الخروج','English':'الإنجليزية','العربية':'العربية',
+'Sign in to your business workspace':'سجّل الدخول إلى مساحة عملك','Email / Admin username':'البريد الإلكتروني / اسم المستخدم','Password':'كلمة المرور','Login':'تسجيل الدخول','Admin first login: admin / admin123. Employee access is enabled only after Admin approval.':'أول دخول للمسؤول: admin / admin123. لا يُفعّل حساب الموظف إلا بعد موافقة المسؤول.','Employee registration request':'طلب تسجيل موظف','Full name':'الاسم الكامل','Employee ID (e.g. ALM-001)':'رقم الموظف (مثال: ALM-001)','Employee email':'البريد الإلكتروني للموظف','Submit request to Admin':'إرسال الطلب إلى المسؤول','Set password after approval':'تعيين كلمة المرور بعد الموافقة','Approved employee email':'بريد الموظف المعتمد','Create password (minimum 8 characters)':'أنشئ كلمة مرور (8 أحرف على الأقل)','Set my password':'تعيين كلمة المرور','Offline mode: requests and approvals are saved only in this browser on this device. No email is sent.':'وضع عدم الاتصال: تُحفظ الطلبات والموافقات في هذا المتصفح وعلى هذا الجهاز فقط. لا يتم إرسال بريد إلكتروني.',
+'Dashboard':'لوحة التحكم','Business Portfolio':'محفظة الأعمال','Inventory':'المخزون','Customers':'العملاء','Sales':'المبيعات','Purchases':'المشتريات','Expenses':'المصروفات','Employees':'الموظفون','Reports':'التقارير','Employee Approvals':'موافقات الموظفين','User Management':'إدارة المستخدمين','Settings & Backup':'الإعدادات والنسخ الاحتياطي',
+'INTELLIGENCE • CONTROL • GROWTH':'الذكاء • التحكم • النمو','Your business. One command center.':'أعمالك. مركز تحكم واحد.','Welcome to AL MAHADI ERP — a smarter workspace for your operations.':'مرحباً بك في AL MAHADI ERP — مساحة عمل أكثر ذكاءً لإدارة عملياتك.','MAHADI Intelligence':'ذكاء المهدي','Business assistant workspace':'مساحة مساعد الأعمال','Ask for a business summary or generate a quick insight from the records stored on this device.':'اطلب ملخصاً للأعمال أو أنشئ تحليلاً سريعاً من البيانات المحفوظة على هذا الجهاز.','Analyze':'تحليل','Your assistant is ready. Choose Analyze to generate a local business insight.':'المساعد جاهز. اختر تحليل لإنشاء ملخص محلي للأعمال.','Business summary':'ملخص الأعمال','Low stock check':'فحص المخزون المنخفض','Finance snapshot':'ملخص مالي','Smart workspace':'مساحة عمل ذكية','Quick access to daily operations.':'وصول سريع إلى العمليات اليومية.','＋ Inventory':'＋ المخزون','＋ New sale':'＋ عملية بيع جديدة','＋ Expense':'＋ مصروف','View reports':'عرض التقارير','Offline-first mode: records remain in this browser on this device. Export backups regularly. Real cloud AI, multi-device sync and secure accounts require a protected server connection.':'وضع عدم الاتصال أولاً: تبقى السجلات في هذا المتصفح وعلى هذا الجهاز. صدّر نسخاً احتياطية بانتظام. يتطلب الذكاء الاصطناعي السحابي والمزامنة بين الأجهزة والحسابات الآمنة اتصالاً بخادم محمي.',
+'ONE PLATFORM • ADMIN-CONTROLLED BUSINESS UNITS':'منصة واحدة • وحدات أعمال بإدارة المسؤول','Manage different businesses from one ERP':'أدر أعمالاً مختلفة من نظام ERP واحد','Admin can add as many business units as the device storage allows, rename them, and manage each unit’s reports.':'يمكن للمسؤول إضافة عدد وحدات الأعمال الذي تسمح به مساحة الجهاز، وإعادة تسميتها وإدارة تقارير كل وحدة.','Add / Edit Business Unit':'إضافة / تعديل وحدة أعمال','Business display name':'اسم النشاط التجاري','Manager / Contact':'المدير / جهة الاتصال','Save business':'حفظ النشاط','Name is required, 2–60 characters, and must be unique. Names may use English, Arabic, numbers, spaces and common business punctuation.':'الاسم مطلوب، من حرفين إلى 60 حرفاً، ويجب أن يكون فريداً. يمكن استخدام الحروف العربية والإنجليزية والأرقام والمسافات وعلامات الترقيم الشائعة.','Shared company-wide finance, employee and inventory modules are still common in this starter. Separate per-business accounting, production workflows, project costing and permissions are planned for the next development phase.':'لا تزال وحدات المالية والموظفين والمخزون مشتركة بين جميع الأنشطة في هذه النسخة الأولية. سيتم تطوير حسابات مستقلة وسير الإنتاج وتكاليف المشاريع والصلاحيات لكل نشاط في المرحلة القادمة.',
+'Add product':'إضافة منتج','Product name':'اسم المنتج','SKU / Barcode':'رمز المنتج / الباركود','Opening stock':'المخزون الافتتاحي','Unit price':'سعر الوحدة','Save':'حفظ','Search products':'البحث عن المنتجات','Name':'الاسم','SKU':'رمز المنتج','Stock':'المخزون','Price':'السعر','Customer name':'اسم العميل','Phone':'الهاتف','Email':'البريد الإلكتروني','Business unit':'وحدة الأعمال','Qty':'الكمية','Customer (optional)':'العميل (اختياري)','Record sale':'تسجيل البيع','Date':'التاريخ','Total':'الإجمالي','Record purchase':'تسجيل الشراء','Unit cost':'تكلفة الوحدة','Total cost':'إجمالي التكلفة','Expense description':'وصف المصروف','Amount':'المبلغ','Save expense':'حفظ المصروف','Employee name':'اسم الموظف','Job title':'المسمى الوظيفي','Monthly salary':'الراتب الشهري','Role':'الدور','Salary':'الراتب','Print reports':'طباعة التقارير','Business-wise proportional reports':'تقارير نسبية حسب النشاط','All-business report summary':'ملخص تقارير جميع الأنشطة','Business name':'اسم النشاط','Combined total':'الإجمالي الموحّد','Each business report uses transactions assigned to that business. Older records without a business assignment remain in the shared / unassigned totals and are not falsely attributed. These are operational reports, not audited financial statements.':'يستخدم تقرير كل نشاط المعاملات المرتبطة به. تبقى السجلات القديمة غير المرتبطة بنشاط ضمن الإجماليات المشتركة / غير المخصصة ولا تُنسب إلى نشاط بشكل غير صحيح. هذه تقارير تشغيلية وليست قوائم مالية مدققة.',
+'Employee Approval Requests':'طلبات موافقة الموظفين','Only Admin can approve or reject. Approved employees can set their own password on the login screen.':'يمكن للمسؤول فقط الموافقة أو الرفض. يستطيع الموظفون المعتمدون تعيين كلمة المرور من شاشة تسجيل الدخول.','Employee ID':'رقم الموظف','Status':'الحالة','Action':'الإجراء','User Management':'إدارة المستخدمين','Username':'اسم المستخدم','Temporary password':'كلمة مرور مؤقتة','Staff':'موظف','Manager':'مدير','Admin':'مسؤول','Create user':'إنشاء مستخدم','Username / Email':'اسم المستخدم / البريد','Business settings':'إعدادات النشاط','Business name':'اسم النشاط','Save settings':'حفظ الإعدادات','Export backup (JSON)':'تصدير نسخة احتياطية (JSON)','Import backup':'استيراد نسخة احتياطية','Clear all local data':'مسح جميع البيانات المحلية','For real multi-user access across devices, secure server authentication and cloud sync must be connected before production use.':'للوصول الحقيقي لعدة مستخدمين عبر الأجهزة، يجب ربط مصادقة آمنة بالخادم ومزامنة سحابية قبل الاستخدام الفعلي.',
+'No transactions':'لا توجد معاملات','Report ready':'التقرير جاهز','Sales':'المبيعات','Purchases':'المشتريات','Expenses':'المصروفات','No business units found.':'لم يتم العثور على وحدات أعمال.','Add a business unit to see its report.':'أضف وحدة أعمال لعرض تقريرها.','Active':'نشط','Suspended':'موقوف','Protected':'محمي','Activate':'تفعيل','Suspend':'إيقاف','No users.':'لا يوجد مستخدمون.','No employee requests.':'لا توجد طلبات موظفين.','Select business unit':'اختر وحدة الأعمال'
+};
+
+const UI_TEXT_EN=Object.fromEntries(Object.entries(UI_TEXT_AR).map(([en,ar])=>[ar,en]));
+const UI_TEXT_BN={'Logout':'লগআউট','Sign in to your business workspace':'আপনার ব্যবসার ওয়ার্কস্পেসে প্রবেশ করুন','Email / Admin username':'ইমেইল / অ্যাডমিন ইউজারনেম','Password':'পাসওয়ার্ড','Login':'লগইন','Employee registration request':'কর্মচারী নিবন্ধন অনুরোধ','Full name':'পূর্ণ নাম','Employee ID (e.g. ALM-001)':'কর্মচারী আইডি (যেমন ALM-001)','Employee email':'কর্মচারীর ইমেইল','Submit request to Admin':'অ্যাডমিনের কাছে অনুরোধ পাঠান','Set password after approval':'অনুমোদনের পর পাসওয়ার্ড সেট করুন','Dashboard':'ড্যাশবোর্ড','Business Portfolio':'ব্যবসার তালিকা','Inventory':'ইনভেন্টরি','Customers':'গ্রাহক','Sales':'বিক্রয়','Purchases':'ক্রয়','Expenses':'খরচ','Employees':'কর্মচারী','Reports':'রিপোর্ট','Employee Approvals':'কর্মচারী অনুমোদন','User Management':'ব্যবহারকারী ব্যবস্থাপনা','Settings & Backup':'সেটিংস ও ব্যাকআপ','Your business. One command center.':'আপনার ব্যবসা, একটি নিয়ন্ত্রণকেন্দ্র।','Analyze':'বিশ্লেষণ','Business summary':'ব্যবসার সারসংক্ষেপ','Low stock check':'কম স্টক পরীক্ষা','Finance snapshot':'আর্থিক সারসংক্ষেপ','Add / Edit Business Unit':'ব্যবসার ইউনিট যোগ / সম্পাদনা','Business display name':'ব্যবসার প্রদর্শিত নাম','Manager / Contact':'ম্যানেজার / যোগাযোগ','Save business':'ব্যবসা সংরক্ষণ','Add product':'পণ্য যোগ করুন','Product name':'পণ্যের নাম','SKU / Barcode':'SKU / বারকোড','Opening stock':'প্রারম্ভিক স্টক','Unit price':'একক মূল্য','Save':'সংরক্ষণ','Search products':'পণ্য খুঁজুন','Name':'নাম','Stock':'স্টক','Price':'মূল্য','Customer name':'গ্রাহকের নাম','Phone':'ফোন','Email':'ইমেইল','Qty':'পরিমাণ','Customer (optional)':'গ্রাহক (ঐচ্ছিক)','Record sale':'বিক্রয় রেকর্ড করুন','Date':'তারিখ','Total':'মোট','Record purchase':'ক্রয় রেকর্ড করুন','Unit cost':'একক খরচ','Total cost':'মোট খরচ','Expense description':'খরচের বিবরণ','Amount':'পরিমাণ','Save expense':'খরচ সংরক্ষণ','Employee name':'কর্মচারীর নাম','Job title':'পদবি','Monthly salary':'মাসিক বেতন','Role':'ভূমিকা','Salary':'বেতন','Print reports':'রিপোর্ট প্রিন্ট','Business name':'ব্যবসার নাম','Combined total':'সমন্বিত মোট','Employee ID':'কর্মচারী আইডি','Status':'অবস্থা','Action':'কাজ','Username':'ইউজারনেম','Temporary password':'অস্থায়ী পাসওয়ার্ড','Staff':'কর্মী','Manager':'ম্যানেজার','Admin':'অ্যাডমিন','Create user':'ব্যবহারকারী তৈরি','Username / Email':'ইউজারনেম / ইমেইল','Save settings':'সেটিংস সংরক্ষণ','Export backup (JSON)':'ব্যাকআপ এক্সপোর্ট (JSON)','Import backup':'ব্যাকআপ ইমপোর্ট','Clear all local data':'সব স্থানীয় ডেটা মুছুন','No transactions':'কোনো লেনদেন নেই','Report ready':'রিপোর্ট প্রস্তুত','Active':'সক্রিয়','Suspended':'স্থগিত','Protected':'সুরক্ষিত','Activate':'সক্রিয় করুন','Suspend':'স্থগিত করুন','No users.':'কোনো ব্যবহারকারী নেই।','No employee requests.':'কোনো কর্মচারী অনুরোধ নেই।','Select business unit':'ব্যবসার ইউনিট নির্বাচন করুন'};
+const UI_TEXT_HI={'Logout':'लॉगआउट','Sign in to your business workspace':'अपने बिज़नेस वर्कस्पेस में साइन इन करें','Email / Admin username':'ईमेल / एडमिन यूज़रनेम','Password':'पासवर्ड','Login':'लॉगिन','Employee registration request':'कर्मचारी पंजीकरण अनुरोध','Full name':'पूरा नाम','Employee ID (e.g. ALM-001)':'कर्मचारी आईडी (जैसे ALM-001)','Employee email':'कर्मचारी ईमेल','Submit request to Admin':'एडमिन को अनुरोध भेजें','Set password after approval':'अनुमोदन के बाद पासवर्ड सेट करें','Dashboard':'डैशबोर्ड','Business Portfolio':'व्यवसाय सूची','Inventory':'इन्वेंटरी','Customers':'ग्राहक','Sales':'बिक्री','Purchases':'खरीद','Expenses':'खर्च','Employees':'कर्मचारी','Reports':'रिपोर्ट','Employee Approvals':'कर्मचारी अनुमोदन','User Management':'यूज़र प्रबंधन','Settings & Backup':'सेटिंग्स और बैकअप','Your business. One command center.':'आपका व्यवसाय, एक नियंत्रण केंद्र।','Analyze':'विश्लेषण करें','Business summary':'व्यवसाय सारांश','Low stock check':'कम स्टॉक जाँच','Finance snapshot':'वित्तीय सारांश','Add / Edit Business Unit':'व्यवसाय इकाई जोड़ें / संपादित करें','Business display name':'व्यवसाय का नाम','Manager / Contact':'प्रबंधक / संपर्क','Save business':'व्यवसाय सहेजें','Add product':'उत्पाद जोड़ें','Product name':'उत्पाद का नाम','SKU / Barcode':'SKU / बारकोड','Opening stock':'प्रारंभिक स्टॉक','Unit price':'प्रति इकाई मूल्य','Save':'सहेजें','Search products':'उत्पाद खोजें','Name':'नाम','Stock':'स्टॉक','Price':'मूल्य','Customer name':'ग्राहक का नाम','Phone':'फ़ोन','Email':'ईमेल','Qty':'मात्रा','Customer (optional)':'ग्राहक (वैकल्पिक)','Record sale':'बिक्री दर्ज करें','Date':'तारीख','Total':'कुल','Record purchase':'खरीद दर्ज करें','Unit cost':'इकाई लागत','Total cost':'कुल लागत','Expense description':'खर्च का विवरण','Amount':'राशि','Save expense':'खर्च सहेजें','Employee name':'कर्मचारी का नाम','Job title':'पद','Monthly salary':'मासिक वेतन','Role':'भूमिका','Salary':'वेतन','Print reports':'रिपोर्ट प्रिंट करें','Business name':'व्यवसाय का नाम','Combined total':'संयुक्त कुल','Employee ID':'कर्मचारी आईडी','Status':'स्थिति','Action':'कार्रवाई','Username':'यूज़रनेम','Temporary password':'अस्थायी पासवर्ड','Staff':'कर्मचारी','Manager':'प्रबंधक','Admin':'एडमिन','Create user':'यूज़र बनाएँ','Username / Email':'यूज़रनेम / ईमेल','Save settings':'सेटिंग्स सहेजें','Export backup (JSON)':'बैकअप एक्सपोर्ट (JSON)','Import backup':'बैकअप इम्पोर्ट','Clear all local data':'सारा स्थानीय डेटा मिटाएँ','No transactions':'कोई लेनदेन नहीं','Report ready':'रिपोर्ट तैयार','Active':'सक्रिय','Suspended':'निलंबित','Protected':'सुरक्षित','Activate':'सक्रिय करें','Suspend':'निलंबित करें','No users.':'कोई यूज़र नहीं।','No employee requests.':'कोई कर्मचारी अनुरोध नहीं।','Select business unit':'व्यवसाय इकाई चुनें'};
+const UI_TEXT_UR={'Logout':'لاگ آؤٹ','Sign in to your business workspace':'اپنے کاروباری ورک اسپیس میں سائن اِن کریں','Email / Admin username':'ای میل / ایڈمن صارف نام','Password':'پاس ورڈ','Login':'لاگ اِن','Employee registration request':'ملازم کی رجسٹریشن کی درخواست','Full name':'پورا نام','Employee ID (e.g. ALM-001)':'ملازم آئی ڈی (مثلاً ALM-001)','Employee email':'ملازم کا ای میل','Submit request to Admin':'ایڈمن کو درخواست بھیجیں','Set password after approval':'منظوری کے بعد پاس ورڈ مقرر کریں','Dashboard':'ڈیش بورڈ','Business Portfolio':'کاروباری فہرست','Inventory':'انوینٹری','Customers':'گاہک','Sales':'فروخت','Purchases':'خریداری','Expenses':'اخراجات','Employees':'ملازمین','Reports':'رپورٹس','Employee Approvals':'ملازمین کی منظوری','User Management':'صارفین کا انتظام','Settings & Backup':'ترتیبات اور بیک اپ','Your business. One command center.':'آپ کا کاروبار، ایک کنٹرول سینٹر۔','Analyze':'تجزیہ کریں','Business summary':'کاروباری خلاصہ','Low stock check':'کم اسٹاک کی جانچ','Finance snapshot':'مالی خلاصہ','Add / Edit Business Unit':'کاروباری یونٹ شامل / ترمیم کریں','Business display name':'کاروبار کا ظاہر ہونے والا نام','Manager / Contact':'منیجر / رابطہ','Save business':'کاروبار محفوظ کریں','Add product':'پروڈکٹ شامل کریں','Product name':'پروڈکٹ کا نام','SKU / Barcode':'SKU / بارکوڈ','Opening stock':'ابتدائی اسٹاک','Unit price':'فی یونٹ قیمت','Save':'محفوظ کریں','Search products':'پروڈکٹس تلاش کریں','Name':'نام','Stock':'اسٹاک','Price':'قیمت','Customer name':'گاہک کا نام','Phone':'فون','Email':'ای میل','Qty':'مقدار','Customer (optional)':'گاہک (اختیاری)','Record sale':'فروخت درج کریں','Date':'تاریخ','Total':'کل','Record purchase':'خریداری درج کریں','Unit cost':'فی یونٹ لاگت','Total cost':'کل لاگت','Expense description':'اخراجات کی تفصیل','Amount':'رقم','Save expense':'اخراجات محفوظ کریں','Employee name':'ملازم کا نام','Job title':'عہدہ','Monthly salary':'ماہانہ تنخواہ','Role':'کردار','Salary':'تنخواہ','Print reports':'رپورٹس پرنٹ کریں','Business name':'کاروبار کا نام','Combined total':'مجموعی کل','Employee ID':'ملازم آئی ڈی','Status':'حیثیت','Action':'عمل','Username':'صارف نام','Temporary password':'عارضی پاس ورڈ','Staff':'عملہ','Manager':'منیجر','Admin':'ایڈمن','Create user':'صارف بنائیں','Username / Email':'صارف نام / ای میل','Save settings':'ترتیبات محفوظ کریں','Export backup (JSON)':'بیک اپ ایکسپورٹ (JSON)','Import backup':'بیک اپ امپورٹ','Clear all local data':'تمام مقامی ڈیٹا صاف کریں','No transactions':'کوئی لین دین نہیں','Report ready':'رپورٹ تیار ہے','Active':'فعال','Suspended':'معطل','Protected':'محفوظ','Activate':'فعال کریں','Suspend':'معطل کریں','No users.':'کوئی صارف نہیں۔','No employee requests.':'کوئی ملازم درخواست نہیں۔','Select business unit':'کاروباری یونٹ منتخب کریں'};
+const LANG_DICT={en:UI_TEXT_EN,ar:UI_TEXT_AR,bn:UI_TEXT_BN,hi:UI_TEXT_HI,ur:UI_TEXT_UR};
+const reverseText={};for(const [en,val] of Object.entries(UI_TEXT_AR))reverseText[val]=en;for(const dict of [UI_TEXT_BN,UI_TEXT_HI,UI_TEXT_UR])for(const [en,val] of Object.entries(dict))reverseText[val]=en;
+function canonicalText(value){const t=value.trim();return UI_TEXT_AR[t]!==undefined?t:(reverseText[t]||t);}
+function applyLanguage(lang){
+ const dict=LANG_DICT[lang]||LANG_DICT.en,rtl=lang==='ar'||lang==='ur';
+ document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';
+ document.querySelectorAll('body *').forEach(el=>{
+  if(el.children.length===0){const raw=el.textContent,base=canonicalText(raw);if(dict[base])el.textContent=raw.replace(raw.trim(),dict[base]);}
+  for(const attr of ['placeholder','aria-label','title']){const v=el.getAttribute(attr);if(v){const base=canonicalText(v);if(dict[base])el.setAttribute(attr,dict[base]);}}
+ });
+}
+$('lang').value=localStorage.getItem('alMahadiLanguage')||'en';
+$('lang').onchange=e=>{localStorage.setItem('alMahadiLanguage',e.target.value);applyLanguage(e.target.value);};
+applyLanguage($('lang').value);
+// Avoid observing our own translation updates; this prevents a repeated DOM-update loop on startup.
+function addProduct(){let name=$('pName').value.trim();if(!name)return alert('Enter product name');db.products.push({id:Date.now(),name,sku:$('pSku').value,qty:+$('pQty').value||0,price:+$('pPrice').value||0});['pName','pSku','pQty','pPrice'].forEach(x=>$(x).value='');save()}
+function addCustomer(){let name=$('cName').value.trim();if(!name)return;db.customers.push({name,phone:$('cPhone').value,email:$('cEmail').value});['cName','cPhone','cEmail'].forEach(x=>$(x).value='');save()}
+function addSale(){let id=+$('saleProduct').value,p=db.products.find(x=>x.id===id),q=+$('saleQty').value;if(!p||q<1)return alert('Select product and quantity');if(p.qty<q)return alert('Insufficient stock');p.qty-=q;db.sales.push({date:date(),product:p.name,qty:q,total:q*p.price,customer:$('saleCustomer').value,businessId:Number($('saleBusiness').value)||null});save()}
+function addPurchase(){let id=+$('purchaseProduct').value,p=db.products.find(x=>x.id===id),q=+$('purchaseQty').value,c=+$('purchaseCost').value;if(!p||q<1)return alert('Select product and quantity');p.qty+=q;db.purchases.push({date:date(),product:p.name,qty:q,total:q*c,businessId:Number($('purchaseBusiness').value)||null});save()}
+function addExpense(){let d=$('eDesc').value.trim(),a=+$('eAmount').value;if(!d||a<=0)return;db.expenses.push({date:date(),desc:d,amount:a,businessId:Number($('expenseBusiness').value)||null});$('eDesc').value=$('eAmount').value='';save()}
+function addEmployee(){let n=$('empName').value.trim();if(!n)return;db.employees.push({name:n,role:$('empRole').value,salary:+$('empSalary').value||0});['empName','empRole','empSalary'].forEach(x=>$(x).value='');save()}
+function addUser(){if(current?.role!=='admin')return alert('Admin only');let u=$('newUsername').value.trim(),p=$('newPassword').value,r=$('newRole').value;if(!u||!p)return alert('Enter username and password');if(db.users.some(x=>x.username===u))return alert('Username already exists');db.users.push({username:u,password:p,role:r});$('newUsername').value=$('newPassword').value='';save()}
+
+function renderUsers(){
+ const body=$('userRows'); if(!body)return;
+ body.innerHTML=db.users.map((u,i)=>{
+  const label=escapeHtml(u.email||u.username||'');
+  const status=u.status==='suspended'?'Suspended':'Active';
+  const protectedUser=u.role==='admin'||u===current;
+  const action=protectedUser?'Protected':`<button class="${u.status==='suspended'?'primary':'danger'}" onclick="toggleUserStatus(${i})">${u.status==='suspended'?'Activate':'Suspend'}</button>`;
+  return `<tr><td>${label}</td><td>${escapeHtml(u.role||'staff')}</td><td>${status}</td><td>${action}</td></tr>`;
+ }).join('')||'<tr><td colspan="4">No users.</td></tr>';
+}
+function toggleUserStatus(index){
+ if(current?.role!=='admin')return alert('Admin only');
+ const user=db.users[index]; if(!user||user.role==='admin'||user===current)return alert('This account cannot be suspended here.');
+ user.status=user.status==='suspended'?'active':'suspended';
+ user.statusChangedAt=new Date().toISOString(); user.statusChangedBy=current.username;
+ save(); alert(user.status==='suspended'?'Account suspended.':'Account activated.');
+}
+
+function renderApprovals(){
+ const body=$('approvalRows'); if(!body)return;
+ body.innerHTML=db.employeeRequests.map(r=>`<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.employeeId)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.status)}</td><td>${r.status==='pending'?`<button class="primary" onclick="decideEmployee(${r.id},'approved')">Approve</button> <button class="danger" onclick="decideEmployee(${r.id},'rejected')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="5">No employee requests.</td></tr>';
+}
+function decideEmployee(id,status){if(current?.role!=='admin')return alert('Admin only');const req=db.employeeRequests.find(x=>x.id===id);if(!req||req.status!=='pending')return;req.status=status;req.reviewedAt=new Date().toISOString();req.reviewedBy=current.username;save();alert(status==='approved'?'Approved. Employee can now set a password on this device.':'Request rejected.');}
+
+function saveSettings(){db.settings.company=$('companyName').value;document.title=db.settings.company+' ERP | Smart Business OS';db.settings.currency=$('currency').value;save();alert('Settings saved')}
+function rows(id,arr,cols){$(id).innerHTML=arr.map(x=>'<tr>'+cols.map(c=>'<td>'+String(c(x)??'')+'</td>').join('')+'</tr>').join('')}
+function renderProducts(){let s=($('pSearch')?.value||'').toLowerCase();rows('productRows',db.products.filter(p=>(p.name+p.sku).toLowerCase().includes(s)),[p=>p.name,p=>p.sku,p=>p.qty,p=>money(p.price),p=>p.qty<=3?'<span class="pill">Low stock</span>':''])}
+function donutMarkup(sales,purchases,expenses,label){
+ const vals=[Math.max(0,Number(sales)||0),Math.max(0,Number(purchases)||0),Math.max(0,Number(expenses)||0)];
+ const total=vals.reduce((a,b)=>a+b,0);let p1=total?vals[0]/total*100:0,p2=total?(vals[0]+vals[1])/total*100:0;const pct=i=>total?(vals[i]/total*100).toFixed(1)+'%':'0.0%';
+ const ring=total?`conic-gradient(var(--accent) 0 ${p1}%,var(--accent2) ${p1}% ${p2}%,var(--gold) ${p2}% 100%)`:'conic-gradient(var(--line) 0 100%)';
+ return `<div class="donut-row"><div class="donut" style="background:${ring}"><div class="donut-center">${total?money(total):'No data'}</div></div><div class="legend"><div class="legend-item"><span class="legend-label"><i class="dot" style="background:var(--accent)"></i>Sales</span><b>${money(vals[0])} · ${pct(0)}</b></div><div class="legend-item"><span class="legend-label"><i class="dot" style="background:var(--accent2)"></i>Purchases</span><b>${money(vals[1])} · ${pct(1)}</b></div><div class="legend-item"><span class="legend-label"><i class="dot" style="background:var(--gold)"></i>Expenses</span><b>${money(vals[2])} · ${pct(2)}</b></div></div></div>`;
+}
+function renderBusinessReports(){
+ const host=$('businessReports');if(!host)return;
+ const units=(db.businessUnits||[]);
+ const reportRows=[];
+ host.innerHTML=units.map((b,index)=>{
+  const belongs=x=>Number(x.businessId)===Number(b.id);
+  const sales=db.sales.filter(belongs).reduce((a,x)=>a+(Number(x.total)||0),0);
+  const purchases=db.purchases.filter(belongs).reduce((a,x)=>a+(Number(x.total)||0),0);
+  const expenses=db.expenses.filter(belongs).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const total=sales+purchases+expenses;
+  reportRows.push(`<tr><td><strong>${String(index+1).padStart(2,'0')}. ${escapeHtml(b.name)}</strong><div class="small">${escapeHtml(b.type||'Business unit')}</div></td><td>${money(sales)}</td><td>${money(purchases)}</td><td>${money(expenses)}</td><td><strong>${money(total)}</strong></td></tr>`);
+  return `<article class="report-card watermarked"><div class="report-top"><div><div class="small">BUSINESS ${String(index+1).padStart(2,'0')}</div><h3>${escapeHtml(b.name)}</h3><div class="small">${escapeHtml(b.type||'Business unit')}</div></div><span class="pill">${total?'Report ready':'No transactions'}</span></div>${donutMarkup(sales,purchases,expenses,b.name)}<div class="report-note">Sales, purchases and expenses proportions for ${escapeHtml(b.name)}. Values show 0 until transactions are assigned to this business.</div></article>`;
+ }).join('')||'<div class="card">Add a business unit to see its report.</div>';
+ const rowsHost=$('businessReportRows');if(rowsHost)rowsHost.innerHTML=reportRows.join('')||'<tr><td colspan="5">No business units found.</td></tr>';
+}
+function renderAll(){renderBusinesses();renderApprovals();renderProducts();rows('customerRows',db.customers,[x=>x.name,x=>x.phone,x=>x.email]);rows('salesRows',db.sales,[x=>x.date,x=>x.product,x=>x.qty,x=>money(x.total),x=>x.customer]);rows('purchaseRows',db.purchases,[x=>x.date,x=>x.product,x=>x.qty,x=>money(x.total)]);rows('expenseRows',db.expenses,[x=>x.date,x=>x.desc,x=>money(x.amount)]);rows('employeeRows',db.employees,[x=>x.name,x=>x.role,x=>money(x.salary)]);renderUsers();['saleProduct','purchaseProduct'].forEach(id=>$(id).innerHTML=db.products.map(p=>`<option value="${p.id}">${p.name} (stock ${p.qty})</option>`).join(''));let sales=db.sales.reduce((a,x)=>a+x.total,0),exp=db.expenses.reduce((a,x)=>a+x.amount,0),stock=db.products.reduce((a,x)=>a+x.qty,0);$('metrics').innerHTML=[['Sales',money(sales)],['Expenses',money(exp)],['Products',db.products.length],['Stock units',stock],['Customers',db.customers.length],['Employees',db.employees.length]].map(x=>`<div class="card watermarked"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');$('dashboardMix').innerHTML=`<article class="report-card watermarked"><div class="report-top"><div><h3>Overall financial proportions</h3><div class="small">All locally recorded transactions</div></div></div>${donutMarkup(sales,db.purchases.reduce((a,x)=>a+x.total,0),exp,'Overall')}</article>`;$('reportMetrics').innerHTML=[['Sales',money(sales)],['Purchases',money(db.purchases.reduce((a,x)=>a+x.total,0))],['Expenses',money(exp)],['Sales less expenses',money(sales-exp)]].map(x=>`<div class="card watermarked"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');renderBusinessReports();['saleBusiness','purchaseBusiness','expenseBusiness'].forEach(id=>{const el=$(id);if(el){const old=el.value;el.innerHTML='<option value="">Select business unit</option>'+(db.businessUnits||[]).map(b=>`<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');el.value=old;}});$('companyName').value=db.settings.company;$('currency').value=db.settings.currency}
+function exportBackup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='abu-mahadi-erp-backup.json';a.click();URL.revokeObjectURL(u)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.users||!d.products)throw 0;db=d;save();alert('Backup imported')}catch{alert('Invalid backup file')}};r.readAsText(f)}
+function clearData(){if(confirm('Delete all local ERP data from this browser?')){localStorage.removeItem(KEY);location.reload()}}
+
+
+function normalizeBusinessName(value){
+ return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+}
+function validateBusinessName(value, editingId=0){
+ const name=String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ');
+ if(!name)return 'Business name is required.';
+ if([...name].length<2)return 'Business name must contain at least 2 characters.';
+ if([...name].length>60)return 'Business name must be 60 characters or fewer.';
+ if(!/^[\p{L}\p{N}\s&.,'’()\-_/]+$/u.test(name))return 'Use letters, numbers, spaces and common punctuation only.';
+ const duplicate=(db.businessUnits||[]).some(b=>b.id!==editingId&&normalizeBusinessName(b.name)===normalizeBusinessName(name));
+ if(duplicate)return 'This business name already exists. Choose a different name.';
+ return '';
+}
+function addBusinessUnit(){
+ if(current?.role!=='admin'){alert('Only Admin can manage business units.');return;}
+ const name=$('bizName').value,type=$('bizType').value,manager=$('bizManager').value.trim();
+ const editing=Number($('bizName').dataset.editId||0);
+ const error=validateBusinessName(name,editing);
+ $('bizNameError').textContent=error;
+ $('bizName').setAttribute('aria-invalid',error?'true':'false');
+ if(error){$('bizName').focus();return;}
+ db.businessUnits=db.businessUnits||[];
+ const cleanName=String(name).normalize('NFKC').trim().replace(/\s+/g,' ');
+ if(editing){
+  const item=db.businessUnits.find(x=>x.id===editing);
+  if(item){item.name=cleanName;item.type=type;item.manager=manager;}
+ }else{
+  if(current?.role!=='admin'){$('bizNameError').textContent='Only Admin can add business units.';return;}
+  db.businessUnits.push({id:Date.now()+Math.floor(Math.random()*1000),name:cleanName,type,manager});
+ }
+ $('bizName').value='';$('bizManager').value='';delete $('bizName').dataset.editId;
+ $('bizName').setAttribute('aria-invalid','false');$('bizNameError').textContent='';
+ save();
+}
+function editBusinessUnit(id){
+ if(current?.role!=='admin'){alert('Only Admin can manage business units.');return;}
+ const b=(db.businessUnits||[]).find(x=>x.id===id);if(!b)return;
+ $('bizName').value=b.name;$('bizType').value=b.type;$('bizManager').value=b.manager||'';$('bizName').dataset.editId=id;
+ $('bizName').focus();
+}
+function deleteBusinessUnit(id){
+ if(current?.role!=='admin'){alert('Only Admin can manage business units.');return;}
+ if(!confirm('Remove this business unit from the portfolio?'))return;
+ db.businessUnits=(db.businessUnits||[]).filter(x=>x.id!==id);save();
+}
+function renderBusinesses(){
+ const list=db.businessUnits||[];
+ const el=$('businessCards');if(!el)return;
+ const count=$('businessCount');if(count)count.textContent=`${list.length} business unit${list.length===1?'':'s'} • Admin can add more`;
+ const canManage=current?.role==='admin';
+ const icons={'Printing Factory':'▤','Video Editing & Production':'▶','Graphic Design Studio':'✦','Logistics & Delivery':'⇢','Retail & E-commerce':'▣','Wholesale & Trading':'▥','Construction & Contracting':'⌂','Maintenance & Services':'⚙','Restaurant & Catering':'♨','Custom / Other':'＋'};
+ el.innerHTML=list.map(b=>`<div class="card"><div style="font-size:25px;color:var(--accent)">${icons[b.type]||'◆'}</div><h2 style="margin:8px 0">${escapeHtml(b.name)}</h2><div class="muted">${escapeHtml(b.type)}</div><p class="small">Manager: ${escapeHtml(b.manager||'Not assigned')}</p>${canManage?`<div class="toolbar"><button class="ghost" onclick="editBusinessUnit(${b.id})">Edit name / type</button><button class="danger" onclick="deleteBusinessUnit(${b.id})">Remove</button></div>`:''}</div>`).join('')||'<div class="card">No business units added yet.</div>';
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function openPage(page){
+ if(['approvals','users','settings'].includes(page)&&current?.role!=='admin'){alert('Admin only');return;}document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));
+}
+function setTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ localStorage.setItem('alMahadiTheme',theme);
+ $('themeToggle').textContent=theme==='dark'?'☀ Light':'☾ Dark';
+}
+$('themeToggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('bizName')?.addEventListener('input',()=>{$('bizNameError').textContent='';$('bizName').setAttribute('aria-invalid','false')});
+setTheme(localStorage.getItem('alMahadiTheme')||'dark');
+function localInsight(kind, question=''){
+ const sales=db.sales.reduce((a,x)=>a+(Number(x.total)||0),0);
+ const expenses=db.expenses.reduce((a,x)=>a+(Number(x.amount)||0),0);
+ const purchases=db.purchases.reduce((a,x)=>a+(Number(x.total)||0),0);
+ const stockValue=db.products.reduce((a,x)=>a+(Number(x.qty)||0)*(Number(x.price)||0),0);
+ const low=db.products.filter(x=>(Number(x.qty)||0)<=3);
+ if(kind==='stock') return low.length
+  ? 'Low-stock alert: '+low.map(x=>x.name+' ('+x.qty+')').join(', ')+'. Review replenishment before accepting more orders.'
+  : 'No products are currently at or below the starter low-stock threshold (3 units).';
+ if(kind==='finance') return 'Finance snapshot ('+(db.settings.currency||'SAR')+'): Sales '+money(sales)+', purchases '+money(purchases)+', expenses '+money(expenses)+', sales less expenses '+money(sales-expenses)+'. This is an operational snapshot, not audited accounting.';
+ return 'Business snapshot: '+db.products.length+' products, '+db.customers.length+' customers, '+db.employees.length+' employees. Recorded sales '+money(sales)+', purchases '+money(purchases)+', expenses '+money(expenses)+'. Estimated inventory value at selling price '+money(stockValue)+'. '+(question?'Your question: '+question+'. ':'')+'These insights use only records saved in this browser.';
+}
+function askLocalAI(){
+ const q=$('aiQuestion').value.trim();
+ const text=(q.toLowerCase().includes('stock')||q.toLowerCase().includes('inventory'))?localInsight('stock',q):
+ (q.toLowerCase().includes('finance')||q.toLowerCase().includes('expense')||q.toLowerCase().includes('money'))?localInsight('finance',q):
+ localInsight('summary',q);
+ $('aiOutput').textContent=text;
+}
+function quickAI(kind){$('aiOutput').textContent=localInsight(kind)}
+
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
